@@ -37,16 +37,25 @@ Swiper.use([
 /**
 - CODE COLORATION 
  */
-let highlighter = null;
+let highlighterPromise = null;
 
-window.highlight = async (code, lang = "blade") => {
-    if (!highlighter) {
-        highlighter = await createHighlighterCore({
+const getHighlighter = () => {
+    if (!highlighterPromise) {
+        highlighterPromise = createHighlighterCore({
             themes: [import("@shikijs/themes/github-dark")],
-            langs: [import("@shikijs/langs/blade")],
+            langs:  [import("@shikijs/langs/blade")],
             engine: createJavaScriptRegexEngine(),
+        }).catch((error) => {
+            highlighterPromise = null; // allow a retry if loading failed
+            throw error;
         });
     }
+
+    return highlighterPromise;
+};
+
+window.highlight = async (code, lang = "blade") => {
+    const highlighter = await getHighlighter();
 
     return highlighter.codeToHtml(code, { lang, theme: "github-dark" });
 };
