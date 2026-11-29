@@ -11,8 +11,8 @@
     $selectPayload = [
         'key'         => $filter['key'],
         'label'       => $fieldName,
-        'placeholder' => $labelled ? ($texts['all'] ?? 'Tous') : $fieldName,
-        'summary'     => $labelled ? ($texts['selected'] ?? 'Sélection') : $fieldName,
+        'placeholder' => $labelled ? ($texts['all'] ?? 'All') : $fieldName,
+        'summary'     => $labelled ? ($texts['selected'] ?? 'Selected') : $fieldName,
         'multiple' => ($filter['type'] ?? 'select') === 'multiselect',
         'options'  => $filter['options'] ?? [],
         'texts'    => $texts,

@@ -16,6 +16,7 @@
     $styles = new ThemeSwitchStyles($themeSwitch);
 @endphp
 
+{{-- Requires the Alpine persist plugin (npm package alpinejs persist) when storageKey is set. --}}
 <!-- Theme switch button with Alpine.js persistence and event broadcasting -->
 <button
     @if ($themeSwitch->id() !== null) id="{{ $themeSwitch->id() }}" @endif
@@ -28,28 +29,19 @@
     x-data="{
         ...{{ $themeSwitch->toJson() }},
 
+        {{-- With a storageKey the state is saved by the Alpine persist plugin ($persist) --}}
+        @if ($themeSwitch->storageKey() !== null)
+        isDark: $persist({{ $themeSwitch->initialDark() ? 'true' : 'false' }}).as('{{ $themeSwitch->storageKey() }}'),
+        @endif
+
         init() {
-            if (this.storageKey) {
-                try {
-                    const saved = localStorage.getItem(this.storageKey);
-                    if (saved !== null) {
-                        this.isDark = (saved === '1');
-                    }
-                } catch (e) {}
-            }
             requestAnimationFrame(() => requestAnimationFrame(() => {
                 this.ready = true;
             }));
         },
 
-        
         toggle() {
             this.isDark = !this.isDark;
-            if (this.storageKey) {
-                try {
-                    localStorage.setItem(this.storageKey, this.isDark ? '1' : '0');
-                } catch (e) {}
-            }
             const detail = {
                 isDark: this.isDark,
                 theme: this.isDark ? 'dark' : 'light'

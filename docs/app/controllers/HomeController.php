@@ -24,7 +24,16 @@ class HomeController
     }
 
     /**
-     * Summary of index
+     * Landing page that presents the library (GET /).
+     * @return void
+     */
+    public function welcome()
+    {
+        $this->app->render("welcome");
+    }
+
+    /**
+     * Documentation home page (GET /docs).
      * @return void
      */
     public function index()

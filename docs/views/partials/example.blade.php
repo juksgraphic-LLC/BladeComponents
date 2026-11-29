@@ -17,7 +17,7 @@
 <div x-data="{ tab: 'preview' }"
     class="mt-5 rounded-radius border border-outline dark:border-outline-dark">
 
-    {{-- Onglets --}}
+    {{-- Tabs --}}
     <div class="border-b border-outline bg-surface px-3 py-2 dark:border-outline-dark dark:bg-surface-dark">
         <div class="inline-flex gap-1 rounded-radius bg-surface-alt p-1 text-xs font-medium dark:bg-surface-dark-alt"
             role="tablist">
@@ -38,12 +38,12 @@
         </div>
     </div>
 
-    {{-- Aperçu --}}
+    {{-- Preview --}}
     <div x-show="tab === 'preview'" class="bg-surface-alt p-6 dark:bg-surface-dark-alt">
         {!! $this->runString($source) !!}
     </div>
 
-    {{-- Code (comment appeler le composant) --}}
+    {{-- Code (how to call the component) --}}
     <div x-show="tab === 'code'" x-cloak>
         @include('partials.code', ['code' => $source, 'label' => $label ?? 'blade'])
     </div>

@@ -543,7 +543,7 @@
             </h2>
 
             <div x-data="{ query: '' }" class="mt-6">
-                {{-- Champ de recherche dynamique AlpineJS --}}
+                {{-- Dynamic AlpineJS search field --}}
                 <div class="relative mb-6">
                     <input type="text" x-model="query" placeholder="Filter properties & options..."
                         class="w-full rounded-radius border border-outline bg-surface-alt py-2 pl-9 pr-3 text-xs text-on-surface outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-outline-dark dark:bg-surface-dark-alt/50 dark:text-on-surface-dark dark:focus:border-primary-dark">

@@ -102,7 +102,7 @@
             <template x-if="previewUrl && fileType === 'image'">
                 <img
                     :src="previewUrl"
-                    alt="Aperçu"
+                    alt="Preview"
                     class="{{ $styles->imagePreview() }}"
                 >
             </template>
@@ -131,7 +131,7 @@
             <!-- File name and formatted size -->
             <div class="flex flex-col flex-1 truncate">
                 <span class="{{ $styles->fileName() }}" x-text="fileName"></span>
-                <span class="{{ $styles->fileMeta() }}" x-text="fileSize || 'Fichier chargé'"></span>
+                <span class="{{ $styles->fileMeta() }}" x-text="fileSize || 'File loaded'"></span>
             </div>
 
             <!-- Replace and clear actions -->

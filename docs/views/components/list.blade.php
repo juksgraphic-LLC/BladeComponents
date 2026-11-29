@@ -38,7 +38,7 @@
             ],
         ],
         [
-            'Contenu & États',
+            'Content & States',
             [
                 [
                     'items',
@@ -59,16 +59,16 @@
 
 
     {{-- ══════════════════════════════════════════════════════════
-         DEUX COLONNES CÔTE À CÔTE
-         Gauche : Utilisations (2/3)  |  Droite : Props + Source (1/3)
-         Sur petit écran : empilés
+         TWO COLUMNS SIDE BY SIDE
+         Left: Usage (2/3)  |  Right: Props + Source (1/3)
+         On small screens: stacked
     ══════════════════════════════════════════════════════════ --}}
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
 
-        {{-- ── COLONNE GAUCHE : UTILISATIONS (2/3) ──────────────── --}}
+        {{-- ── LEFT COLUMN: USAGE (2/3) ──────────────── --}}
         <section id="utilisations" class="scroll-mt-6 lg:col-span-2">
 
-            {{-- ── En-tête ─────────────────────────────────────────────── --}}
+            {{-- ── Header ──────────────────────────────────────────────── --}}
             <header class="mb-10">
                 <p class="font-code text-xs uppercase tracking-wide text-primary dark:text-primary-dark">
                     Containers &amp; Navigation
@@ -155,7 +155,7 @@
                     @endcomponent
                 </div>
 
-                {{-- Links & Badges — colonne 1 --}}
+                {{-- Links & Badges — column 1 --}}
                 @component('partials.section', [
                     'title' => 'Links with Badges',
                     'description' => 'Interactive link items featuring badges and arrow indicators.',
@@ -185,7 +185,7 @@
                     @endcomponent
                 @endcomponent
 
-                {{-- Custom Cards — colonne 2 --}}
+                {{-- Custom Cards — column 2 --}}
                 @component('partials.section', [
                     'title' => 'Custom Content',
                     'description' => 'Rich layout items containing avatars, subtitles, descriptions, and badges.',
@@ -222,7 +222,7 @@
             </div>
         </section>
 
-        {{-- ── COLONNE DROITE : PROPS + SOURCE (1/3) ────────────── --}}
+        {{-- ── RIGHT COLUMN: PROPS + SOURCE (1/3) ────────────── --}}
         <aside id="proprietes" class="scroll-mt-6 lg:col-span-1">
             <h2 class="font-title text-2xl font-semibold text-on-surface-strong dark:text-on-surface-dark-strong">
                 Properties
@@ -256,7 +256,7 @@
                                 <div x-show="'{{ strtolower($row[0]) }} {{ strtolower(strip_tags($row[3])) }}'.includes(query.toLowerCase())"
                                     x-transition.opacity.duration.100ms
                                     class="border-b border-outline px-4 py-3 last:border-b-0 dark:border-outline-dark">
-                                    {{-- Ligne 1 : prop + type + défaut --}}
+                                    {{-- Line 1: prop + type + default --}}
                                     <div class="flex flex-wrap items-center gap-2">
                                         <code
                                             class="rounded bg-primary/10 px-2 py-0.5 font-code text-xs font-semibold text-primary dark:bg-primary-dark/10 dark:text-primary-dark">{{ $row[0] }}</code>
@@ -265,7 +265,7 @@
                                         <code
                                             class="ml-auto rounded bg-surface-alt px-2 py-0.5 font-code text-xs text-on-surface/60 dark:bg-surface-dark-alt dark:text-on-surface-dark/60">{{ $row[2] }}</code>
                                     </div>
-                                    {{-- Ligne 2 : description --}}
+                                    {{-- Line 2: description --}}
                                     <p
                                         class="mt-1.5 font-paragraph text-xs leading-relaxed text-on-surface/70 dark:text-on-surface-dark/70">
                                         {!! $row[3] !!}</p>
@@ -276,10 +276,10 @@
                 @endforeach
             </div>
 
-            {{-- Code source du composant --}}
+            {{-- Component source code --}}
             <div id="source" class="mt-8 scroll-mt-6">
                 @component('partials.section', [
-                    'title' => 'Code source',
+                    'title' => 'Source Code',
                     'description' => 'Full source of the jkc.lists.list component view.',
                 ])
                     @include('partials.source', ['view' => 'jkc.lists.list'])

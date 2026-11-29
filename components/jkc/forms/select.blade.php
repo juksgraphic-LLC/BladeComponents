@@ -144,7 +144,7 @@
             </template>
 
             <template x-if="(isMulti && selectedTitles.length === 0) || (!isMulti && selectedTitles === '')">
-                <span class="{{ $styles->placeholder() }}">Sélectionner...</span>
+                <span class="{{ $styles->placeholder() }}">Select...</span>
             </template>
 
             <i class="{{ $styles->chevron() }}"></i>
@@ -152,7 +152,7 @@
 
         <!-- Dropdown menu with live search filter -->
         <div x-cloak x-show="open" x-transition.opacity.duration.100ms class="{{ $styles->menu() }}">
-            <input type="search" x-model="search" placeholder="Rechercher..." class="{{ $styles->searchInput() }}">
+            <input type="search" x-model="search" placeholder="Search..." class="{{ $styles->searchInput() }}">
 
             <ul class="flex flex-col gap-0.5">
                 <template x-for="opt in filteredOptions" :key="opt.id">
@@ -164,7 +164,7 @@
                 </template>
 
                 <template x-if="filteredOptions.length === 0">
-                    <li class="{{ $styles->emptyState() }}">Aucun résultat trouvé</li>
+                    <li class="{{ $styles->emptyState() }}">No results found</li>
                 </template>
             </ul>
         </div>

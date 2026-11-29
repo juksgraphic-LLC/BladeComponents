@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="space-y-10">
-        {{-- En-tête de la page --}}
+        {{-- Page header --}}
         <div class="border-b border-outline dark:border-outline-dark pb-8">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-radius bg-surface-alt dark:bg-surface-dark-alt border border-outline dark:border-outline-dark text-xs font-semibold mb-3">
                 <i class='bx bx-code-alt text-primary'></i> Cross-Framework Component Library
@@ -15,10 +15,10 @@
             </p>
         </div>
 
-        {{-- Layout 2 Colonnes --}}
+        {{-- Two-column layout --}}
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
-            {{-- Colonne de Gauche : Vue d'ensemble, Installation & Stack --}}
+            {{-- Left column: overview, installation & stack --}}
             <div class="lg:col-span-5 space-y-6">
                 
                 {{-- Block Installation --}}
@@ -68,7 +68,7 @@
 
             </div>
 
-            {{-- Colonne de Droite : Architecture, Caractéristiques & Composants Live --}}
+            {{-- Right column: architecture, features & live components --}}
             <div class="lg:col-span-7 space-y-6">
                 
                 {{-- Section Features Grid --}}
