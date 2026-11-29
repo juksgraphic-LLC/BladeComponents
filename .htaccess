@@ -1,4 +1,58 @@
-RewriteEngine On
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.php [QSA,L]
+# ===========================================================================
+#  public_html root (Hostinger shared hosting)
+# ---------------------------------------------------------------------------
+#  The whole repository is deployed here, but only docs/public is exposed
+#  to the web. Every request is rewritten internally to docs/public/.
+# ===========================================================================
+
+
+# ---------------------------------------------------------------------------
+#  General options
+# ---------------------------------------------------------------------------
+
+# Disable directory listing
+Options -Indexes
+
+# Default file to serve for a directory
+DirectoryIndex index.php
+
+
+# ---------------------------------------------------------------------------
+#  Rewrite rules
+# ---------------------------------------------------------------------------
+
+<IfModule mod_rewrite.c>
+
+    RewriteEngine On
+
+    # 1. Allow Hostinger SSL validation (Let's Encrypt)
+    RewriteRule ^\.well-known/ - [L]
+
+    # 2. Block every hidden file or folder (.env, .git, .htaccess, ...)
+    RewriteRule (^|/)\. - [F,L]
+
+    # 3. Send every request to docs/public (single entry point)
+    #    vendor/, src/, docs/app, docs/views, docs/cache... become unreachable:
+    #    /vendor/x is rewritten to docs/public/vendor/x, which does not exist,
+    #    so the application returns a 404.
+    RewriteCond %{REQUEST_URI} !^/docs/public/
+    RewriteRule ^(.*)$ docs/public/$1 [L]
+
+</IfModule>
+
+
+# ---------------------------------------------------------------------------
+#  Extra protection: sensitive files are never served
+# ---------------------------------------------------------------------------
+
+<FilesMatch "^(composer\.(json|lock)|package(-lock)?\.json)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(env|log|md|lock)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.blade\.php$">
+    Require all denied
+</FilesMatch>

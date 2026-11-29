@@ -63,7 +63,9 @@ if (function_exists('mb_internal_encoding')) {
 */
 
 // Base URL for the application. Change this if the app lives in a subdirectory (e.g. '/myapp/').
-$app->set('flight.base_url', PROJECT_ROOT . "/docs/public");
+// Must be a URL path (not a filesystem path). '/' because the root .htaccess
+// rewrites the site root to docs/public transparently.
+$app->set('flight.base_url', '/');
 
 // When true, routes are matched with case sensitivity. Keep false for friendlier URLs.
 $app->set('flight.case_sensitive', false);
@@ -132,7 +134,7 @@ $config = [
 		'root'  => PROJECT_ROOT,                        // Repository root (where vendor/ lives).
 		'views' => PROJECT_ROOT . '/docs/views',        // Documentation pages (layout, partials, components).
 		'cache' => PROJECT_ROOT . '/docs/cache',        // BladeOne compiled templates. Must be writable.
-		'logs'  => PROJECT_ROOT . '/docs/logs'
+		'logs'  => PROJECT_ROOT . '/docs/logs'          
 	],
 
 	/*

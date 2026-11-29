@@ -1,23 +1,55 @@
+# ===========================================================================
+#  Deploy to Hostinger (shared hosting)
+# ---------------------------------------------------------------------------
+#  1. test   -> runs the Pest test suite
+#  2. deploy -> builds the app and syncs it to public_html over SSH (rsync)
+#
+#  Required secrets:
+#    SSH_HOST, SSH_PORT, SSH_USER, SSH_PASS
+#    REMOTE_PATH  -> absolute path to public_html on the server
+#                    e.g. /home/u123456789/domains/example.com/public_html
+# ===========================================================================
+
 name: Deploy to Hostinger
 
+
+# ---------------------------------------------------------------------------
+#  Triggers
+# ---------------------------------------------------------------------------
+
 on:
+  # Automatic deploy on every push to main
   push:
     branches: [main]
+
+  # Manual run from the Actions tab (dry-run enabled by default)
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Simulation seulement (aucun fichier modifié sur le serveur)"
+        description: "Dry run only (no file is changed on the server)"
         type: boolean
         default: true
 
+
+# ---------------------------------------------------------------------------
+#  Global settings
+# ---------------------------------------------------------------------------
+
+# Never run two deployments at the same time
 concurrency:
   group: deploy-main
   cancel-in-progress: false
 
+# Read-only access to the repository
 permissions:
   contents: read
 
+
 jobs:
+
+  # =========================================================================
+  #  Job 1: Tests
+  # =========================================================================
   test:
     name: Tests
     runs-on: ubuntu-latest
@@ -37,20 +69,30 @@ jobs:
       - name: Install dependencies
         run: composer install --prefer-dist --no-interaction
 
+      # BladeOne needs a writable cache directory to compile templates
       - name: Create Blade cache directory
         run: mkdir -p docs/cache && chmod -R 777 docs/cache
 
       - name: Execute tests
         run: vendor/bin/pest --ci
 
+
+  # =========================================================================
+  #  Job 2: Build & Deploy
+  # =========================================================================
   deploy:
     name: Build & Deploy (SSH)
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # environment: production   # décommente après avoir créé l'Environment (secrets protégés)
+    # environment: production   # Uncomment once the Environment is created (protected secrets)
 
     steps:
+
+      # ---------------------------------------------------------------------
+      #  1. Setup
+      # ---------------------------------------------------------------------
+
       - name: Checkout code
         uses: actions/checkout@v7
 
@@ -67,8 +109,13 @@ jobs:
           node-version: 20
           cache: npm
 
-      # Retire --no-dev seulement après avoir vérifié que Flight (et tout ce que
-      # docs/ utilise) est bien dans "require" et non dans "require-dev".
+
+      # ---------------------------------------------------------------------
+      #  2. Build
+      # ---------------------------------------------------------------------
+
+      # Dev dependencies are still installed. Add --no-dev only after checking
+      # that Flight (and everything docs/ uses) is in "require", not "require-dev".
       - name: Install PHP dependencies
         run: composer install --prefer-dist --optimize-autoloader --no-interaction
 
@@ -78,18 +125,48 @@ jobs:
       - name: Build assets (Vite)
         run: npm run build
 
+
+      # ---------------------------------------------------------------------
+      #  3. Prepare the deploy bundle
+      # ---------------------------------------------------------------------
+      #  The bundle mirrors the repository layout and is copied as-is into
+      #  public_html. The root .htaccess rewrites every request to docs/public.
+      #
+      #  public_html/
+      #  ├── .htaccess          -> rewrites to docs/public/
+      #  ├── composer.json
+      #  ├── vendor/  src/  components/
+      #  └── docs/
+      #      ├── app/  views/
+      #      ├── cache/  logs/  (created on the server, never overwritten)
+      #      └── public/        -> entry point (index.php, build/)
+      # ---------------------------------------------------------------------
+
       - name: Prepare deploy bundle
         run: |
-          mkdir -p deploy/app/docs deploy/public_html
-          # Même structure que le dépôt, dans app/
-          cp -r vendor        deploy/app/
-          cp -r src           deploy/app/
-          cp -r components    deploy/app/
-          cp composer.json    deploy/app/
-          cp -r docs/app      deploy/app/docs/
-          cp -r docs/views    deploy/app/docs/
-          # Partie publique (inclut .htaccess et build/)
-          cp -r docs/public/. deploy/public_html/
+          mkdir -p deploy/docs
+
+          # Root files
+          cp .htaccess        deploy/
+          cp composer.json    deploy/
+
+          # PHP code and dependencies
+          cp -r vendor        deploy/
+          cp -r src           deploy/
+          cp -r components    deploy/
+
+          # Documentation app (code, views, public entry point + built assets)
+          cp -r docs/app      deploy/docs/
+          cp -r docs/views    deploy/docs/
+          cp -r docs/public   deploy/docs/
+
+          # Security: no .env file ever leaves the runner
+          find deploy -name '.env*' -delete
+
+
+      # ---------------------------------------------------------------------
+      #  4. SSH connection
+      # ---------------------------------------------------------------------
 
       - name: Install sshpass
         run: sudo apt-get update && sudo apt-get install -y sshpass
@@ -99,6 +176,19 @@ jobs:
           mkdir -p ~/.ssh
           ssh-keyscan -p ${{ secrets.SSH_PORT }} -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
 
+
+      # ---------------------------------------------------------------------
+      #  5. Sync files to public_html
+      # ---------------------------------------------------------------------
+      #  --delete removes server files that are not in the bundle.
+      #  Excluded paths are never uploaded AND never deleted:
+      #    .well-known/   -> Hostinger SSL validation
+      #    .env           -> production secrets (managed on the server)
+      #    docs/cache/    -> compiled Blade templates
+      #    docs/logs/     -> application logs
+      #    docs/storage/  -> runtime data
+      # ---------------------------------------------------------------------
+
       - name: Sync files (rsync)
         env:
           SSHPASS: ${{ secrets.SSH_PASS }}
@@ -106,18 +196,27 @@ jobs:
           DRY=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             DRY="--dry-run"
-            echo "::notice::Mode simulation (dry-run) : rien n'est modifié sur le serveur"
+            echo "::notice::Dry-run mode: nothing is changed on the server"
           fi
 
           sshpass -e rsync -rltz --delete --itemize-changes $DRY \
-            --exclude='/DO_NOT_UPLOAD_HERE' \
-            --exclude='/app/.env' \
-            --exclude='/app/docs/.env' \
-            --exclude='/app/docs/cache/' \
-            --exclude='/app/docs/storage/' \
+            --exclude='/.well-known/' \
+            --exclude='/.env' \
+            --exclude='/docs/.env' \
+            --exclude='/docs/cache/' \
+            --exclude='/docs/logs/' \
+            --exclude='/docs/storage/' \
             -e "ssh -p ${{ secrets.SSH_PORT }} -o StrictHostKeyChecking=yes" \
             deploy/ \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.REMOTE_PATH }}/
+
+
+      # ---------------------------------------------------------------------
+      #  6. Post-deploy (skipped in dry-run mode)
+      # ---------------------------------------------------------------------
+      #  Creates the writable directories and clears the Blade cache so the
+      #  new views are compiled on the next request.
+      # ---------------------------------------------------------------------
 
       - name: Post-deploy commands
         if: ${{ !inputs.dry_run }}
@@ -127,7 +226,7 @@ jobs:
           sshpass -e ssh -p ${{ secrets.SSH_PORT }} -o StrictHostKeyChecking=yes \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
             set -e
-            cd ${{ secrets.REMOTE_PATH }}/app/docs
+            cd ${{ secrets.REMOTE_PATH }}/docs
             mkdir -p cache logs
             chmod 775 cache logs
             find cache -type f -delete
