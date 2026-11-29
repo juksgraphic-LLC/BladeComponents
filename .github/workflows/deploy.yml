@@ -127,6 +127,12 @@ jobs:
       - name: Build assets (Vite)
         run: npm run build
 
+      # Standalone scripts inlined by the components (src/BladeComponents.php)
+      - name: Build component bundles (esbuild)
+        run: |
+          npm run build:table
+          npm run build:filter
+
 
       # ---------------------------------------------------------------------
       #  3. Prepare the deploy bundle
@@ -137,7 +143,7 @@ jobs:
       #  public_html/
       #  ├── .htaccess          -> rewrites to docs/public/
       #  ├── composer.json
-      #  ├── vendor/  src/  components/
+      #  ├── vendor/  src/  components/  dist/
       #  └── docs/
       #      ├── app/  views/
       #      ├── cache/  logs/  (created on the server, never overwritten)
@@ -156,6 +162,9 @@ jobs:
           cp -r vendor        deploy/
           cp -r src           deploy/
           cp -r components    deploy/
+
+          # Component bundles (jkc-table.js, jkc-filters.js)
+          cp -r dist          deploy/
 
           # Documentation app (code, views, public entry point + built assets)
           cp -r docs/app      deploy/docs/
