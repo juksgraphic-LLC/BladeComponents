@@ -4,13 +4,11 @@
 | Project root
 |--------------------------------------------------------------------------
 |
-| On the server, the code lives in ../app (outside public_html).
-| Locally, it is the repository root (docs/public -> ../..).
+| Same layout locally and on the server: docs/public -> ../.. is the
+| repository root (public_html on Hostinger, where vendor/ lives).
 |
 */
-$root = is_file(dirname(__DIR__) . '/app/vendor/autoload.php')
-    ? dirname(__DIR__) . '/app'
-    : dirname(__DIR__, 2);
+$root = dirname(__DIR__, 2);
 
 /*
 |--------------------------------------------------------------------------
