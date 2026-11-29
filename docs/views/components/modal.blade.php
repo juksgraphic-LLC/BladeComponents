@@ -75,7 +75,7 @@
                 ],
             ],
             [
-                'Événements',
+                'Events',
                 [
                     [
                         'jkc-open-modal',
@@ -106,9 +106,9 @@
         ];
     @endphp
 
-    {{-- Conteneur global des événements de démo --}}
+    {{-- Global container for demo events --}}
     <div x-on:jkc-on-open-modal.window="console.log('Modal ouverte :', $event.detail.id)"
-        x-on:jkc-on-close-modal.window="console.log('Modal fermée :', $event.detail.id)">
+        x-on:jkc-on-close-modal.window="console.log('Modal closed:', $event.detail.id)">
 
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
 
@@ -116,7 +116,7 @@
 
             <section id="utilisations" class="scroll-mt-6 lg:col-span-2">
 
-                {{-- ── En-tête ─────────────────────────────────────────────── --}}
+                {{-- ── Header ──────────────────────────────────────────────── --}}
                 <header class="mb-10">
                     <p class="font-code text-xs uppercase tracking-wide text-primary dark:text-primary-dark">
                         Overlays
@@ -133,7 +133,7 @@
                     <div class="mt-4 flex flex-wrap items-center gap-2">
                         <span
                             class="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-code text-xs text-primary dark:border-primary-dark/30 dark:bg-primary-dark/10 dark:text-primary-dark">4
-                            tailles</span>
+                            sizes</span>
                         <span
                             class="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-code text-xs text-primary dark:border-primary-dark/30 dark:bg-primary-dark/10 dark:text-primary-dark">3
                             positions</span>
@@ -155,7 +155,7 @@
 
                 <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
 
-                    {{-- 1. Standard Modal — colonne 1 --}}
+                    {{-- 1. Standard Modal — column 1 --}}
                     @component('partials.section', [
                         'title' => 'Standard Modal',
                         'description' => 'A basic modal with default title, body, and footer buttons.',
@@ -178,7 +178,7 @@
                         @endcomponent
                     @endcomponent
 
-                    {{-- 2. Sizes — colonne 2 --}}
+                    {{-- 2. Sizes — column 2 --}}
                     @component('partials.section', [
                         'title' => 'Modal Sizes',
                         'description' => 'Available sizes: <code>sm</code>, <code>lg</code>, <code>xl</code>, and <code>fullscreen</code>.',
@@ -228,7 +228,7 @@
                         @endcomponent
                     @endcomponent
 
-                    {{-- 3. Positions & Animations — colonne 1 --}}
+                    {{-- 3. Positions & Animations — column 1 --}}
                     @component('partials.section', [
                         'title' => 'Positions & Animations',
                         'description' =>
@@ -272,7 +272,7 @@
                         @endcomponent
                     @endcomponent
 
-                    {{-- 4. Custom Slots — colonne 2 --}}
+                    {{-- 4. Custom Slots — column 2 --}}
                     @component('partials.section', [
                         'title' => 'Custom Slots',
                         'description' => 'Use named slots to completely customize header, body, and footer content.',
@@ -323,7 +323,7 @@
                 </div>
             </section>
 
-            {{-- ── COLONNE DROITE : PROPS + SOURCE (1/3) ────────── --}}
+            {{-- ── RIGHT COLUMN: PROPS + SOURCE (1/3) ────────── --}}
             <aside id="proprietes" class="scroll-mt-6 lg:col-span-1">
                 <h2 class="font-title text-2xl font-semibold text-on-surface-strong dark:text-on-surface-dark-strong">
                     Properties
@@ -358,7 +358,7 @@
                                     <div x-show="'{{ strtolower($row[0]) }} {{ strtolower(strip_tags($row[3])) }}'.includes(query.toLowerCase())"
                                         x-transition.opacity.duration.100ms
                                         class="border-b border-outline px-4 py-3 last:border-b-0 dark:border-outline-dark">
-                                        {{-- Ligne 1 : prop + type + défaut --}}
+                                        {{-- Line 1: prop + type + default --}}
                                         <div class="flex flex-wrap items-center gap-2">
                                             <code
                                                 class="rounded bg-primary/10 px-2 py-0.5 font-code text-xs font-semibold text-primary dark:bg-primary-dark/10 dark:text-primary-dark">{{ $row[0] }}</code>
@@ -367,7 +367,7 @@
                                             <code
                                                 class="ml-auto rounded bg-surface-alt px-2 py-0.5 font-code text-xs text-on-surface/60 dark:bg-surface-dark-alt dark:text-on-surface-dark/60">{{ $row[2] }}</code>
                                         </div>
-                                        {{-- Ligne 2 : description --}}
+                                        {{-- Line 2: description --}}
                                         <p
                                             class="mt-1.5 font-paragraph text-xs leading-relaxed text-on-surface/70 dark:text-on-surface-dark/70">
                                             {!! $row[3] !!}</p>
@@ -378,10 +378,10 @@
                     @endforeach
                 </div>
 
-                {{-- Code source du composant --}}
+                {{-- Component source code --}}
                 <div id="source" class="mt-8 scroll-mt-6">
                     @component('partials.section', [
-                        'title' => 'Code source',
+                        'title' => 'Source Code',
                         'description' => 'Full source of the jkc.modals.modal component view.',
                     ])
                         @include('partials.source', ['view' => 'jkc.modals.modal'])

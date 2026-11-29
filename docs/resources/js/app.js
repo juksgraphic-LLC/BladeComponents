@@ -11,6 +11,9 @@ import {
 import ApexCharts from "apexcharts";
 import Alpine from "alpinejs";
 import collapse from "@alpinejs/collapse";
+import persist from "@alpinejs/persist";
+import intersect from "@alpinejs/intersect";
+import resize from "@alpinejs/resize";
 import { createHighlighterCore } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import Quill from 'quill';
@@ -49,4 +52,7 @@ window.highlight = async (code, lang = "blade") => {
 };
 
 Alpine.plugin(collapse);
+Alpine.plugin(persist);
+Alpine.plugin(intersect);
+Alpine.plugin(resize);
 Alpine.start();

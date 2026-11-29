@@ -20,7 +20,8 @@ use flight\net\Router;
  * @var Router $router
  */
 
-$router->get("/", [HomeController::class, "index"]);
+$router->get("/", [HomeController::class, "welcome"]);
+$router->get("/docs", [HomeController::class, "index"]);
 $router->get("/components/@component:[a-z0-9\-]+", [HomeController::class, "components"]);
 
 $router->group("/tables", function () use ($router) {

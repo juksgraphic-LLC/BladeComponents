@@ -5,7 +5,7 @@
     @php
         $rows = [
             [
-                'Propriétés & Configuration',
+                'Properties & Configuration',
                 [
                     ['title', 'string', "''", 'Title displayed at the top of the chart card container.'],
                     [
@@ -27,7 +27,7 @@
 
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
 
-        {{-- ── COLONNE GAUCHE : UTILISATIONS (2/3) ──────────────── --}}
+        {{-- ── LEFT COLUMN: USAGE (2/3) ──────────────── --}}
         <section id="utilisations" class="scroll-mt-6 lg:col-span-2">
 
             <header class="mb-10">
@@ -57,7 +57,7 @@
                     Installation
                 </h2>
                 <p class="font-paragraph text-sm text-on-surface/70 dark:text-on-surface-dark/70 mb-3">
-                    Ce composant nécessite la bibliothèque <code>apexcharts</code>. Installez-la via npm dans votre projet :
+                    This component requires the <code>apexcharts</code> library. Install it in your project with npm:
                 </p>
                 <div class="rounded-radius border border-outline bg-surface-alt p-4 dark:border-outline-dark dark:bg-surface-dark-alt">
                     <code class="font-code text-sm text-primary dark:text-primary-dark">npm install apexcharts</code>
@@ -68,7 +68,7 @@
                 Usage & Examples
             </h2>
             <p class="mt-2 font-paragraph text-on-surface/70 dark:text-on-surface-dark/70">
-                Explorez ci-dessous tous les types de graphiques pris en charge par le composant.
+                Explore below every chart type supported by the component.
             </p>
 
             <div class="mt-6 grid grid-cols-1 gap-6">
@@ -343,7 +343,7 @@
             </div>
         </section>
 
-        {{-- ── COLONNE DROITE : PROPS + SOURCE (1/3) ────────────── --}}
+        {{-- ── RIGHT COLUMN: PROPS + SOURCE (1/3) ────────────── --}}
         <aside id="proprietes" class="scroll-mt-6 lg:col-span-1">
             <h2 class="font-title text-2xl font-semibold text-on-surface-strong dark:text-on-surface-dark-strong">
                 Properties
@@ -396,7 +396,7 @@
 
             <div id="source" class="mt-8 scroll-mt-6">
                 @component('partials.section', [
-                    'title' => 'Code source',
+                    'title' => 'Source Code',
                     'description' => 'Full source of the jkc.charts.apex component view.',
                 ])
                     @include('partials.source', ['view' => 'jkc.charts.apex'])

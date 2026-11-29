@@ -18,13 +18,13 @@
     $layout = BarViews::layout($style['layout']);
     $texts  = array_merge(
         [
-            'title' => 'Filtres',
-            'reset' => 'Réinitialiser',
-            'search' => 'Rechercher…',
-            'empty' => 'Aucun résultat',
-            'clear' => 'Effacer',
-            'all' => 'Tous',
-            'selected' => 'Sélection',
+            'title' => 'Filters',
+            'reset' => 'Reset',
+            'search' => 'Search…',
+            'empty' => 'No results',
+            'clear' => 'Clear',
+            'all' => 'All',
+            'selected' => 'Selected',
         ],
         $texts ?? [],
     );

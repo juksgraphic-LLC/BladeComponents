@@ -79,7 +79,7 @@
 
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
 
-        {{-- ── COLONNE GAUCHE : UTILISATIONS (2/3) ──────────────── --}}
+        {{-- ── LEFT COLUMN: USAGE (2/3) ──────────────── --}}
         <section id="utilisations" class="scroll-mt-6 lg:col-span-2">
 
             <header class="mb-10">
@@ -122,37 +122,37 @@
                                         'id' => 'demo-basic',
                                         'endpoint' => '/tables/users/table',
                                         'perPage' => 5,
-                                        'search' => ['placeholder' => 'Rechercher un utilisateur…'],
+                                        'search' => ['placeholder' => 'Search a user…'],
                                         'filters' => [
                                             [
                                                 'key' => 'role',
-                                                'label' => 'Rôle',
+                                                'label' => 'Role',
                                                 'options' => [
                                                     'admin' => 'Admin',
-                                                    'editor' => 'Éditeur',
-                                                    'author' => 'Auteur',
-                                                    'viewer' => 'Lecteur',
+                                                    'editor' => 'Editor',
+                                                    'author' => 'Author',
+                                                    'viewer' => 'Viewer',
                                                 ],
                                             ],
                                             [
                                                 'key' => 'status',
-                                                'label' => 'Statut',
+                                                'label' => 'Status',
                                                 'options' => [
-                                                    'active' => 'Actif',
-                                                    'pending' => 'En attente',
-                                                    'suspended' => 'Suspendu',
+                                                    'active' => 'Active',
+                                                    'pending' => 'Pending',
+                                                    'suspended' => 'Suspended',
                                                 ],
                                             ],
                                             [
                                                 'key' => 'city',
-                                                'label' => 'Ville',
+                                                'label' => 'City',
                                                 'type' => 'multiselect',
                                                 'options' => [
                                                     'Abidjan' => 'Abidjan',
                                                     'Paris' => 'Paris',
                                                     'Lyon' => 'Lyon',
                                                     'Marseille' => 'Marseille',
-                                                    'Montréal' => 'Montréal',
+                                                    'Montreal' => 'Montreal',
                                                 ],
                                             ],
                                         ],
@@ -205,7 +205,7 @@
                                         barId: 'demo-views',
                                         view: 'table',
                                         views: [['table', 'Table'], ['cards', 'Cards'], ['list', 'List'], ['grid', 'Avatars'], ['json', 'JSON']],
-                                        columns: [['name', 'Utilisateur'], ['city', 'Ville'], ['company.name', 'Société'], ['status', 'Statut'], ['created_at', 'Création']],
+                                        columns: [['name', 'User'], ['city', 'City'], ['company.name', 'Company'], ['status', 'Status'], ['created_at', 'Created']],
                                         rows: [],
                                         busy: true,
                                         failure: null,
@@ -251,14 +251,14 @@
                                             'filters' => [
                                                 [
                                                     'key' => 'status',
-                                                    'label' => 'Statut',
-                                                    'options' => ['active' => 'Actif', 'pending' => 'En attente', 'suspended' => 'Suspendu'],
+                                                    'label' => 'Status',
+                                                    'options' => ['active' => 'Active', 'pending' => 'Pending', 'suspended' => 'Suspended'],
                                                 ],
                                                 [
                                                     'key' => 'role',
-                                                    'label' => 'Rôle',
+                                                    'label' => 'Role',
                                                     'type' => 'multiselect',
-                                                    'options' => ['admin' => 'Admin', 'editor' => 'Éditeur', 'author' => 'Auteur', 'viewer' => 'Lecteur'],
+                                                    'options' => ['admin' => 'Admin', 'editor' => 'Editor', 'author' => 'Author', 'viewer' => 'Viewer'],
                                                 ],
                                             ],
                                         ],
@@ -283,7 +283,7 @@
                                     <div x-bind:class="busy && 'opacity-60'" class="text-sm text-on-surface transition-opacity dark:text-on-surface-dark">
                                         <p x-show="failure" x-text="failure" role="alert" class="mb-3 rounded-radius border border-danger bg-danger/10 p-3 text-danger" style="display: none;"></p>
                                         <p x-show="!busy && !failure && rows.length === 0" class="rounded-radius border border-dashed border-outline p-6 text-center opacity-70 dark:border-outline-dark" style="display: none;">
-                                            Aucun utilisateur ne correspond à ces critères.
+                                            No user matches these filters.
                                         </p>
 
                                         {{-- Table --}}
@@ -345,11 +345,11 @@
                                                     </header>
                                                     <dl class="grid grid-cols-2 gap-2 text-xs">
                                                         <div>
-                                                            <dt class="opacity-60">Ville</dt>
+                                                            <dt class="opacity-60">City</dt>
                                                             <dd class="font-medium" x-text="row.city"></dd>
                                                         </div>
                                                         <div>
-                                                            <dt class="opacity-60">Société</dt>
+                                                            <dt class="opacity-60">Company</dt>
                                                             <dd class="font-medium" x-text="row.company ? row.company.name : ''"></dd>
                                                         </div>
                                                     </dl>
@@ -446,13 +446,13 @@
                                                     'filters' => [
                                                         [
                                                             'key' => 'role',
-                                                            'label' => 'Rôle',
-                                                            'options' => ['admin' => 'Admin', 'editor' => 'Éditeur', 'author' => 'Auteur', 'viewer' => 'Lecteur'],
+                                                            'label' => 'Role',
+                                                            'options' => ['admin' => 'Admin', 'editor' => 'Editor', 'author' => 'Author', 'viewer' => 'Viewer'],
                                                         ],
                                                         [
                                                             'key' => 'status',
-                                                            'label' => 'Statut',
-                                                            'options' => ['active' => 'Actif', 'pending' => 'En attente', 'suspended' => 'Suspendu'],
+                                                            'label' => 'Status',
+                                                            'options' => ['active' => 'Active', 'pending' => 'Pending', 'suspended' => 'Suspended'],
                                                         ],
                                                     ],
                                                 ],
@@ -460,7 +460,7 @@
 
                                             <p
                                                 x-data="{
-                                                    url: 'Aucune requête',
+                                                    url: 'No request yet',
                                                     init() {
                                                         window.addEventListener('filterbar:loading', (e) => {
                                                             if (e.detail.barId === 'demo-TYPE_NAME') this.url = decodeURIComponent(e.detail.url);
@@ -481,7 +481,7 @@
                 {{-- Events & commands --}}
                 <div class="md:col-span-2">
                     @component('partials.section', [
-                        'title' => 'Événements & commandes',
+                        'title' => 'Events & Commands',
                         'description' => 'The log lists every event emitted by the bar. The buttons send commands back to it.',
                     ])
                         @component('partials.example')
@@ -496,9 +496,9 @@
                                             ['Page 2', 'set-page', { page: 2 }],
                                             ['5 / page', 'set-per-page', { perPage: 5 }],
                                             ['10 / page', 'set-per-page', { perPage: 10 }],
-                                            ['Tri nom A-Z', 'set-sort', { sort: 'name', direction: 'asc' }],
-                                            ['Tri nom Z-A', 'set-sort', { sort: 'name', direction: 'desc' }],
-                                            ['Effacer le tri', 'set-sort', { sort: '' }],
+                                            ['Sort name A-Z', 'set-sort', { sort: 'name', direction: 'asc' }],
+                                            ['Sort name Z-A', 'set-sort', { sort: 'name', direction: 'desc' }],
+                                            ['Clear sort', 'set-sort', { sort: '' }],
                                         ],
                                         init() {
                                             ['change', 'loading', 'loaded', 'error', 'reset'].forEach((name) => {
@@ -506,7 +506,7 @@
                                                     if (e.detail.barId !== this.barId) return;
 
                                                     this.log = [
-                                                        { name, at: new Date().toLocaleTimeString('fr-FR'), info: this.describe(name, e.detail) },
+                                                        { name, at: new Date().toLocaleTimeString('en-US'), info: this.describe(name, e.detail) },
                                                         ...this.log,
                                                     ].slice(0, 10);
                                                 });
@@ -536,8 +536,8 @@
                                             'filters' => [
                                                 [
                                                     'key' => 'status',
-                                                    'label' => 'Statut',
-                                                    'options' => ['active' => 'Actif', 'pending' => 'En attente', 'suspended' => 'Suspendu'],
+                                                    'label' => 'Status',
+                                                    'options' => ['active' => 'Active', 'pending' => 'Pending', 'suspended' => 'Suspended'],
                                                 ],
                                             ],
                                         ],
@@ -562,7 +562,7 @@
                                                 <span class="min-w-0 break-all opacity-80" x-text="entry.info"></span>
                                             </li>
                                         </template>
-                                        <li x-show="log.length === 0" class="px-3 py-2 opacity-60" style="display: none;">Aucun événement pour le moment.</li>
+                                        <li x-show="log.length === 0" class="px-3 py-2 opacity-60" style="display: none;">No events yet.</li>
                                     </ol>
                                 </div>
                             @endverbatim
@@ -573,7 +573,7 @@
             </div>
         </section>
 
-        {{-- ── COLONNE DROITE : PROPS + SOURCE (1/3) ────────────── --}}
+        {{-- ── RIGHT COLUMN: PROPS + SOURCE (1/3) ────────────── --}}
         <aside id="proprietes" class="scroll-mt-6 lg:col-span-1">
             <h2 class="font-title text-2xl font-semibold text-on-surface-strong dark:text-on-surface-dark-strong">
                 Properties
@@ -616,10 +616,10 @@
                 @endforeach
             </div>
 
-            {{-- Code source des composants --}}
+            {{-- Components source code --}}
             <div id="source" class="mt-8 scroll-mt-6">
                 @component('partials.section', [
-                    'title' => 'Code source : bar',
+                    'title' => 'Source Code: bar',
                     'description' => 'Full source of the jkc.filters.bar component view.',
                 ])
                     @include('partials.source', ['view' => 'jkc.filters.bar'])
@@ -628,7 +628,7 @@
 
             <div id="source-pager" class="mt-8 scroll-mt-6">
                 @component('partials.section', [
-                    'title' => 'Code source : pager',
+                    'title' => 'Source Code: pager',
                     'description' => 'Full source of the jkc.filters.pager component view.',
                 ])
                     @include('partials.source', ['view' => 'jkc.filters.pager'])

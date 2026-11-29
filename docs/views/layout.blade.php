@@ -78,6 +78,12 @@
                 'icon' => 'bx bx-bell',
             ],
             [
+                'title' => 'Loader',
+                'description' => 'Simple spinner shown during htmx requests and boosted page changes.',
+                'url' => '/components/loader',
+                'icon' => 'bx bx-loader-alt',
+            ],
+            [
                 'title' => 'Toasts & Notifications',
                 'label' => 'Toasts',
                 'description' => 'Push notifications and brief messages with a built-in stack manager.',
@@ -120,7 +126,10 @@
         }
     }
 
-    $sidebarItems = [['label' => 'Home', 'href' => '/', 'icon' => 'bx bx-home']];
+    $sidebarItems = [
+        ['label' => 'Welcome', 'href' => '/', 'icon' => 'bx bx-rocket'],
+        ['label' => 'Introduction', 'href' => '/docs', 'icon' => 'bx bx-home'],
+    ];
 
     foreach ($componentCategories as $categoryName => $catComponents) {
         $sidebarItems[] = ['heading' => $categoryName];
@@ -136,45 +145,34 @@
 
 
 <!DOCTYPE html>
-<html lang="en" x-data="{ dark: document.documentElement.classList.contains('dark') }" x-on:jkc-theme-dark.window="dark = true"
-    x-on:jkc-theme-light.window="dark = false" x-bind:class="{ 'dark': dark }"
+{{-- Theme state lives on <html>, saved by the Alpine persist plugin under the "dark" key (same key as the switch). --}}
+<html lang="en"
+    x-data="{ dark: $persist(false).as('dark') }"
+    x-on:jkc-theme-dark.window="dark = true"
+    x-on:jkc-theme-light.window="dark = false"
+    x-bind:class="{ 'dark': dark }"
     x-bind:style="{ colorScheme: dark ? 'dark' : 'light' }">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Juksgraphic Components</title>
-
-    <script>
-        try {
-            if (localStorage.getItem('dark') === '1') {
-                document.documentElement.classList.add('dark');
-                document.documentElement.style.colorScheme = 'dark';
-            }
-        } catch (e) {}
-    </script>
-
-    <script type="module" src="/build/app.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap">
-    <link rel="stylesheet" href="/build/app.css">
+    @include('partials.head')
 </head>
 
-<body hx-boost:inherited="true"
+{{-- Every boosted page change shows the loader (htmx adds .htmx-request to #jkc-page-loader) --}}
+<body hx-boost:inherited="true" hx-indicator:inherited="#jkc-page-loader"
     class="bg-surface dark:bg-surface-dark scroll-smooth text-on-surface dark:text-on-surface-dark font-paragraph">
+
+    @include('jkc.feedbacks.loader', ['id' => 'jkc-page-loader', 'overlay' => true, 'size' => 'lg'])
 
     <div x-cloak x-data="{ sidebarIsOpen: false }" class="relative flex w-full flex-col md:flex-row">
 
-        <a class="sr-only" href="#main-content" hx-boost="false">Aller au contenu principal</a>
+        <a class="sr-only" href="#main-content" hx-boost="false">Skip to main content</a>
 
         @include('jkc.sidebars.sidebar', [
             'items' => $sidebarItems,
-            'searchLabel' => 'Rechercher',
+            'searchLabel' => 'Search',
             'search' => false,
             'navLabel' => 'Navigation',
+            'logo' => '<img src="/favicon/apple-touch-icon.png" alt="Juksgraphic" width="40" height="40" class="size-10">',
         ])
 
         <div id="page-scroll" class="h-svh w-full min-w-0 overflow-y-auto bg-surface dark:bg-surface-dark">
@@ -185,17 +183,17 @@
                 {{-- Sidebar toggle (mobile) --}}
                 <button type="button" class="md:hidden" x-on:click="sidebarIsOpen = true">
                     <i class="bx bx-menu text-2xl text-primary dark:text-primary-dark"></i>
-                    <span class="sr-only">Afficher le sidebar</span>
+                    <span class="sr-only">Open sidebar</span>
                 </button>
 
                 @include('jkc.switches.theme', [
                     'storageKey' => 'dark',
-                    'label' => 'Activer le mode sombre',
+                    'label' => 'Toggle dark mode',
                     'class' => 'shrink-0',
                 ])
 
-                {{-- Recherche : un seul bouton, icône seule en mobile, champ complet dès md --}}
-                <button type="button" aria-label="Rechercher un composant"
+                {{-- Search: a single button, icon only on mobile, full field from md --}}
+                <button type="button" aria-label="Search a component"
                     x-on:click="$dispatch('jkc-open-modal', 'site-search-modal')"
                     class="ml-auto flex h-9 w-9 items-center justify-center gap-4 rounded-full border border-outline bg-surface text-sm text-on-surface/70 transition-colors hover:border-primary/30 dark:border-outline-dark dark:bg-surface-dark dark:text-on-surface-dark/70 md:mx-auto md:ml-0 md:w-full md:max-w-xl md:flex-1 md:justify-between md:px-3">
                     <span class="flex items-center gap-2">

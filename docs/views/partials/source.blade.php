@@ -1,7 +1,7 @@
 {{--
-    Affiche le code source d'un composant, repliable.
+    Shows a component's source code, collapsible.
     Usage : @include('partials.source', ['view' => 'jkc.alerts.alert'])
-    Le fichier est cherché dans BladeComponents::path().
+    The file is looked up in BladeComponents::path().
 --}}
 @php
     $view = $view ?? '';

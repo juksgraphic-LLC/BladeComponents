@@ -20,11 +20,11 @@ final class PagerDefaults
 
     /** Default texts by key. {name} marks a placeholder. */
     public const TEXTS = [
-        'summary' => 'Affichage de {from} à {to} sur {total} résultats',
-        'per_page' => 'Lignes par page :',
+        'summary' => 'Showing {from} to {to} of {total} results',
+        'per_page' => 'Rows per page:',
         'nav' => 'Pagination',
-        'previous' => 'Précédent',
-        'next' => 'Suivant',
+        'previous' => 'Previous',
+        'next' => 'Next',
         'page' => 'Page {page}',
     ];
 }

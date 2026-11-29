@@ -8,7 +8,7 @@
     {{-- Page indicator --}}
     <p
         class="order-2 md:order-none md:mr-auto whitespace-nowrap text-xs font-medium text-on-surface/60 dark:text-on-surface-dark/60">
-        Page <span x-text="currentPage" class="font-bold text-on-surface dark:text-on-surface-dark"></span> sur
+        Page <span x-text="currentPage" class="font-bold text-on-surface dark:text-on-surface-dark"></span> of
         <span x-text="lastPage"></span>
     </p>
 
@@ -16,7 +16,7 @@
     <button type="button" x-on:click="goToPage(currentPage - 1)" :disabled="currentPage === 1"
         class="order-1 md:order-none flex items-center gap-1 rounded-radius border border-outline dark:border-outline-dark px-3 py-2 text-sm font-medium text-on-surface hover:text-primary dark:text-on-surface-dark dark:hover:text-primary-dark disabled:opacity-30 disabled:cursor-not-allowed md:gap-0 md:border-0 md:p-1">
         @include('jkc-internal.tables.icon', ['jkcIcon' => 'chevron-left-mini', 'jkcIconClass' => 'size-5 md:size-6', 'jkcIconStroke' => '', 'jkcIconAttrs' => ''])
-        <span class="md:hidden">Préc.</span>
+        <span class="md:hidden">Prev</span>
     </button>
 
     {{-- Page numbers (md and up) --}}

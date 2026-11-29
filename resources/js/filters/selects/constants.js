@@ -6,9 +6,9 @@ export const CHANGE_EVENT = 'filter-select-change';
 
 /** Default UI texts (overridable through the `texts` config key). */
 export const DEFAULT_TEXTS = Object.freeze({
-    search: 'Rechercher…',
-    empty: 'Aucun résultat',
-    clear: 'Effacer',
+    search: 'Search…',
+    empty: 'No results',
+    clear: 'Clear',
 });
 
 /** Keyboard keys handled by the dropdown. */

@@ -54,7 +54,7 @@
 
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
 
-        {{-- ── COLONNE GAUCHE : UTILISATIONS (2/3) ──────────────── --}}
+        {{-- ── LEFT COLUMN: USAGE (2/3) ──────────────── --}}
         <section id="utilisations" class="scroll-mt-6 lg:col-span-2">
 
             <header class="mb-10">
@@ -101,7 +101,7 @@
                     @endcomponent
                 </div>
 
-                {{-- Variantes — pleine largeur avec sélecteur --}}
+                {{-- Variants — full width with selector --}}
                 <div class="md:col-span-2">
                     @component('partials.section', [
                         'title' => 'Variants',
@@ -144,10 +144,10 @@
                     @endcomponent
                 </div>
 
-                {{-- Événement & Console Log --}}
+                {{-- Event & console log --}}
                 <div class="md:col-span-2">
                     @component('partials.section', [
-                        'title' => 'Événement & Intéraction',
+                        'title' => 'Events & Interaction',
                         'description' => 'Listens to jkc-tabs-change window events.',
                     ])
                         @component('partials.example')
@@ -169,7 +169,7 @@
             </div>
         </section>
 
-        {{-- ── COLONNE DROITE : PROPS + SOURCE (1/3) ────────────── --}}
+        {{-- ── RIGHT COLUMN: PROPS + SOURCE (1/3) ────────────── --}}
         <aside id="proprietes" class="scroll-mt-6 lg:col-span-1">
             <h2 class="font-title text-2xl font-semibold text-on-surface-strong dark:text-on-surface-dark-strong">
                 Properties
@@ -212,10 +212,10 @@
                 @endforeach
             </div>
 
-            {{-- Code source du composant --}}
+            {{-- Component source code --}}
             <div id="source" class="mt-8 scroll-mt-6">
                 @component('partials.section', [
-                    'title' => 'Code source',
+                    'title' => 'Source Code',
                     'description' => 'Full source of the jkc.tabs.tab component view.',
                 ])
                     @include('partials.source', ['view' => 'jkc.tabs.tab'])

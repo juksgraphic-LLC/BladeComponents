@@ -84,7 +84,7 @@
 
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
 
-        {{-- ── COLONNE GAUCHE : UTILISATIONS (2/3) ──────────────── --}}
+        {{-- ── LEFT COLUMN: USAGE (2/3) ──────────────── --}}
         <section id="utilisations" class="scroll-mt-6 lg:col-span-2">
 
             <header class="mb-10">
@@ -138,7 +138,7 @@
                     @endcomponent
                 </div>
 
-                {{-- Types — pleine largeur avec sélecteur (Similaire aux alertes) --}}
+                {{-- Types — full width with selector (similar to alerts) --}}
                 <div class="md:col-span-2">
                     @component('partials.section', [
                         'title' => 'Types',
@@ -189,10 +189,10 @@
                     @endcomponent
                 </div>
 
-                {{-- Événement & Console Log --}}
+                {{-- Event & console log --}}
                 <div class="md:col-span-2">
                     @component('partials.section', [
-                        'title' => 'Événement & Intéraction',
+                        'title' => 'Events & Interaction',
                         'description' => 'Listens to jkc-accordion-toggle window events.',
                     ])
                         @component('partials.example')
@@ -216,7 +216,7 @@
             </div>
         </section>
 
-        {{-- ── COLONNE DROITE : PROPS + SOURCE (1/3) ────────────── --}}
+        {{-- ── RIGHT COLUMN: PROPS + SOURCE (1/3) ────────────── --}}
         <aside id="proprietes" class="scroll-mt-6 lg:col-span-1">
             <h2 class="font-title text-2xl font-semibold text-on-surface-strong dark:text-on-surface-dark-strong">
                 Properties
@@ -259,10 +259,10 @@
                 @endforeach
             </div>
 
-            {{-- Code source du composant --}}
+            {{-- Component source code --}}
             <div id="source" class="mt-8 scroll-mt-6">
                 @component('partials.section', [
-                    'title' => 'Code source',
+                    'title' => 'Source Code',
                     'description' => 'Full source of the jkc.accordions.accordion component view.',
                 ])
                     @include('partials.source', ['view' => 'jkc.accordions.accordion'])
