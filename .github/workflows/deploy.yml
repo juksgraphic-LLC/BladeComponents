@@ -6,8 +6,10 @@
 #
 #  Required secrets:
 #    SSH_HOST, SSH_PORT, SSH_USER, SSH_PASS
-#    REMOTE_PATH  -> absolute path to public_html on the server
-#                    e.g. /home/u123456789/domains/example.com/public_html
+#    REMOTE_PATH  -> absolute path to the subdomain folder (the PARENT of public_html)
+#                    e.g. /home/u123456789/domains/components.juksgraphic.com
+#                    Files are always deployed into $REMOTE_PATH/public_html,
+#                    so the public_html folder required by Hostinger is never removed.
 # ===========================================================================
 
 name: Deploy to Hostinger
@@ -176,11 +178,24 @@ jobs:
           mkdir -p ~/.ssh
           ssh-keyscan -p ${{ secrets.SSH_PORT }} -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
 
+      # Hostinger requires a public_html folder in every subdomain:
+      # make sure it exists before syncing into it.
+      - name: Ensure public_html exists
+        if: ${{ !inputs.dry_run }}
+        env:
+          SSHPASS: ${{ secrets.SSH_PASS }}
+        run: |
+          sshpass -e ssh -p ${{ secrets.SSH_PORT }} -o StrictHostKeyChecking=yes \
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+            "mkdir -p ${{ secrets.REMOTE_PATH }}/public_html"
+
 
       # ---------------------------------------------------------------------
       #  5. Sync files to public_html
       # ---------------------------------------------------------------------
-      #  --delete removes server files that are not in the bundle.
+      #  Target: $REMOTE_PATH/public_html/ (never the subdomain folder itself).
+      #  --delete removes server files that are not in the bundle, but only
+      #  inside public_html.
       #  Excluded paths are never uploaded AND never deleted:
       #    .well-known/   -> Hostinger SSL validation
       #    .env           -> production secrets (managed on the server)
@@ -208,7 +223,7 @@ jobs:
             --exclude='/docs/storage/' \
             -e "ssh -p ${{ secrets.SSH_PORT }} -o StrictHostKeyChecking=yes" \
             deploy/ \
-            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.REMOTE_PATH }}/
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.REMOTE_PATH }}/public_html/
 
 
       # ---------------------------------------------------------------------
@@ -226,7 +241,7 @@ jobs:
           sshpass -e ssh -p ${{ secrets.SSH_PORT }} -o StrictHostKeyChecking=yes \
             ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
             set -e
-            cd ${{ secrets.REMOTE_PATH }}/docs
+            cd ${{ secrets.REMOTE_PATH }}/public_html/docs
             mkdir -p cache logs
             chmod 775 cache logs
             find cache -type f -delete
