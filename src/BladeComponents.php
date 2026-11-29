@@ -70,7 +70,7 @@ final class BladeComponents
         $file = self::bundle($name);
 
         if (! is_file($file)) {
-            throw new \RuntimeException("Bundled script not found: {$file} (run npm run build:table).");
+            throw new \RuntimeException("Bundled script not found: {$file} (run the matching npm run build:* script, e.g. build:table or build:filter).");
         }
 
         return (string) file_get_contents($file);
