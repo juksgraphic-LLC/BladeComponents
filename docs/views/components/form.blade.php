@@ -50,6 +50,11 @@
                 ['isSimple', 'bool', 'false', 'Legacy/alias flag for standard textarea mode.'],
                 ['rows', 'int', '4', 'Rows height in standard textarea mode.'],
                 ['placeholder', 'string', "'Enter your text here...'", 'Placeholder text.'],
+                ['uploadUrl', 'string', "''", 'Quill only. Upload images to this URL instead of base64. The server must answer <code>{"url": "..."}</code>.'],
+                ['uploadField', 'string', "'image'", 'Multipart field name of the uploaded image.'],
+                ['maxImageSize', 'int', '5242880', 'Max image size in bytes (5 MB). <code>0</code> disables the limit.'],
+                ['imageTypes', 'array|string', "['image/png', 'image/jpeg', 'image/gif', 'image/webp']", 'Accepted image MIME types.'],
+                ['uploadHeaders', 'array', '[]', 'Extra request headers, e.g. <code>[\'X-CSRF-Token\' => $token]</code>.'],
             ],
             'File Upload (`file`)' => [
                 ['label', 'string', "''", 'Label text.'],

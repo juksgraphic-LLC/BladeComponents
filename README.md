@@ -43,6 +43,33 @@ $components = BladeComponents::all();
 ])
 ```
 
+## Rich text editor: image uploads
+
+By default the Quill editor (`jkc::forms.textarea` with `useQuill`) stores images as base64 inside the content.
+Give it an `uploadUrl` and every image goes to your server instead, and only its URL is kept in the Delta, at
+the same position in the text:
+
+```blade
+@include('jkc::forms.textarea', [
+    'name'          => 'content',
+    'useQuill'      => true,
+    'uploadUrl'     => '/admin/uploads/editor-image',
+    'uploadHeaders' => ['X-CSRF-Token' => $csrfToken],
+])
+```
+
+The same keys work in a form field array (`['type' => 'textarea', 'uploadUrl' => '...']`).
+
+- **Covered:** the toolbar image button, dropped files, pasted files, and pasted HTML containing base64 `<img>`
+  (copied from Word or a web page).
+- **Request:** `POST multipart/form-data`, the file in the `image` field (`uploadField`), header
+  `Accept: application/json`, cookies included.
+- **Expected response:** `200` with `{"url": "/storage/editor/photo.jpg"}`. Any other answer shows its `error` or
+  `message` below the editor, and a pasted base64 image is removed rather than kept.
+- **Limits:** `maxImageSize` (bytes, default 5 MB, `0` = no limit) and `imageTypes` are checked in the browser
+  before sending. Validate again on the server.
+- Without `uploadUrl`, the editor behaves exactly as before.
+
 ## Testing
 
 The package includes comprehensive test suites powered by Pest PHP:
