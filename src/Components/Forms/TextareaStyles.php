@@ -77,6 +77,26 @@ class TextareaStyles
     }
 
     /**
+     * Get upload progress message classes.
+     *
+     * @return string
+     */
+    public function uploadStatus(): string
+    {
+        return 'text-xs text-on-surface/70 dark:text-on-surface-dark/70 pl-0.5';
+    }
+
+    /**
+     * Get upload error message classes.
+     *
+     * @return string
+     */
+    public function uploadError(): string
+    {
+        return 'text-xs text-danger dark:text-danger-dark pl-0.5';
+    }
+
+    /**
      * Get standard `<textarea>` classes.
      *
      * @return string

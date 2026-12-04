@@ -92,3 +92,37 @@ it('renders custom switch/checkbox with hidden input and toggles', function () {
                  ->toContain('name="notifications_enabled"')
                  ->toContain('toggle()');
 });
+
+it('keeps the base64 editor when no upload url is given', function () {
+    $html = renderComponent('jkc.forms.textarea', ['name' => 'content', 'useQuill' => true]);
+
+    expect($html)->toContain('upload: null')
+                 ->not->toContain('Uploading image...');
+});
+
+it('renders the image upload config and feedback when uploadUrl is set', function () {
+    $html = renderComponent('jkc.forms.textarea', [
+        'name' => 'content',
+        'useQuill' => true,
+        'uploadUrl' => '/admin/uploads/editor-image',
+        'uploadHeaders' => ['X-CSRF-Token' => 'tok"en'],
+    ]);
+
+    expect($html)->toContain('&quot;url&quot;:&quot;/admin/uploads/editor-image&quot;')
+                 ->toContain('&quot;field&quot;:&quot;image&quot;')
+                 ->toContain('tok\\u0022en')
+                 ->toContain('Uploading image...')
+                 ->toContain('x-text="uploadError"')
+                 ->toContain('uploader:');
+});
+
+it('passes upload options through a form field', function () {
+    $html = renderComponent('jkc.forms.form', [
+        'fields' => [
+            ['type' => 'textarea', 'name' => 'body', 'useQuill' => true, 'uploadUrl' => '/upload-here'],
+        ],
+    ]);
+
+    expect($html)->toContain('/upload-here')
+                 ->toContain('Uploading image...');
+});

@@ -222,6 +222,11 @@ class Form extends Component
             'placeholder' => $field['placeholder'] ?? '',
             'rows' => $field['rows'] ?? 4,
             'class' => $field['class'] ?? '',
+            'uploadUrl' => $field['uploadUrl'] ?? '',
+            'uploadField' => $field['uploadField'] ?? 'image',
+            'maxImageSize' => $field['maxImageSize'] ?? null,
+            'imageTypes' => $field['imageTypes'] ?? null,
+            'uploadHeaders' => $field['uploadHeaders'] ?? [],
             'initialData' => $this->config['initialData'],
         ];
     }

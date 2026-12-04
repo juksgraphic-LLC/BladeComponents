@@ -27,6 +27,20 @@ class Textarea extends FormField
     ];
 
     /**
+     * Image types accepted by default.
+     *
+     * @var array<int, string>
+     */
+    public const DEFAULT_IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
+
+    /**
+     * Default maximum image size (5 MB).
+     *
+     * @var int
+     */
+    public const DEFAULT_MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+
+    /**
      * Default configuration values.
      *
      * @var array<string, mixed>
@@ -41,6 +55,11 @@ class Textarea extends FormField
         'placeholder' => 'Enter your text here...',
         'rows' => 4,
         'class' => '',
+        'uploadUrl' => '',
+        'uploadField' => 'image',
+        'maxImageSize' => self::DEFAULT_MAX_IMAGE_SIZE,
+        'imageTypes' => self::DEFAULT_IMAGE_TYPES,
+        'uploadHeaders' => [],
     ];
 
     /**
@@ -67,6 +86,11 @@ class Textarea extends FormField
         $this->config['placeholder'] = is_scalar($this->config['placeholder']) ? (string) $this->config['placeholder'] : 'Enter your text here...';
         $this->config['rows'] = $rows > 0 ? $rows : 4;
         $this->config['class'] = is_scalar($this->config['class']) ? trim((string) $this->config['class']) : '';
+        $this->config['uploadUrl'] = is_scalar($this->config['uploadUrl']) ? trim((string) $this->config['uploadUrl']) : '';
+        $this->config['uploadField'] = $this->sanitizeFieldName($this->config['uploadField'], 'image');
+        $this->config['maxImageSize'] = $this->sanitizeImageSize($this->config['maxImageSize']);
+        $this->config['imageTypes'] = $this->sanitizeImageTypes($this->config['imageTypes']);
+        $this->config['uploadHeaders'] = $this->sanitizeHeaders($this->config['uploadHeaders']);
     }
 
     /**
@@ -110,6 +134,36 @@ class Textarea extends FormField
     }
 
     /**
+     * Check whether images upload to a server.
+     *
+     * @return bool
+     */
+    public function uploadsImages(): bool
+    {
+        return $this->usesQuill() && $this->config['uploadUrl'] !== '';
+    }
+
+    /**
+     * Get image upload settings for Alpine.
+     *
+     * @return array{url: string, field: string, maxSize: int, types: array<int, string>, headers: array<string, string>}|null
+     */
+    public function uploadConfig(): ?array
+    {
+        if (! $this->uploadsImages()) {
+            return null;
+        }
+
+        return [
+            'url' => $this->config['uploadUrl'],
+            'field' => $this->config['uploadField'],
+            'maxSize' => $this->config['maxImageSize'],
+            'types' => $this->config['imageTypes'],
+            'headers' => $this->config['uploadHeaders'],
+        ];
+    }
+
+    /**
      * Get Alpine property access expression (`model['name']`).
      *
      * @return string
@@ -117,5 +171,64 @@ class Textarea extends FormField
     public function modelProperty(): string
     {
         return $this->model() . "['" . $this->name() . "']";
+    }
+
+    /**
+     * Keep a positive byte limit, zero disables it.
+     *
+     * @param mixed $raw Raw size in bytes.
+     *
+     * @return int
+     */
+    private function sanitizeImageSize(mixed $raw): int
+    {
+        if ($raw === null) {
+            return self::DEFAULT_MAX_IMAGE_SIZE;
+        }
+
+        return is_numeric($raw) ? max(0, (int) $raw) : self::DEFAULT_MAX_IMAGE_SIZE;
+    }
+
+    /**
+     * Keep valid image MIME types only.
+     *
+     * @param mixed $raw Raw list or comma-separated string.
+     *
+     * @return array<int, string>
+     */
+    private function sanitizeImageTypes(mixed $raw): array
+    {
+        $types = is_string($raw) ? explode(',', $raw) : (is_array($raw) ? $raw : []);
+
+        $clean = array_values(array_unique(array_filter(
+            array_map(fn (mixed $type): string => is_scalar($type) ? strtolower(trim((string) $type)) : '', $types),
+            fn (string $type): bool => preg_match('#^image/[a-z0-9.+-]+$#', $type) === 1
+        )));
+
+        return $clean !== [] ? $clean : self::DEFAULT_IMAGE_TYPES;
+    }
+
+    /**
+     * Keep string headers with valid names.
+     *
+     * @param mixed $raw Raw headers map.
+     *
+     * @return array<string, string>
+     */
+    private function sanitizeHeaders(mixed $raw): array
+    {
+        if (! is_array($raw)) {
+            return [];
+        }
+
+        $headers = [];
+
+        foreach ($raw as $name => $value) {
+            if (is_string($name) && preg_match('/^[A-Za-z0-9-]+$/', $name) === 1 && is_scalar($value)) {
+                $headers[$name] = (string) $value;
+            }
+        }
+
+        return $headers;
     }
 }
