@@ -120,3 +120,27 @@ describe('form integration', function () {
         ]);
     });
 });
+
+describe('output', function () {
+    it('submits the Delta unless html is asked for', function () {
+        $html = fn (array $config): bool => (new Textarea(['useQuill' => true] + $config))->outputsHtml();
+
+        expect($html([]))->toBeFalse()
+            ->and($html(['output' => null]))->toBeFalse()
+            ->and($html(['output' => 'markdown']))->toBeFalse()
+            ->and($html(['output' => ['html']]))->toBeFalse()
+            ->and($html(['output' => 'delta']))->toBeFalse()
+            ->and($html(['output' => ' HTML ']))->toBeTrue();
+    });
+
+    it('ignores the output in plain textarea mode', function () {
+        expect((new Textarea(['useQuill' => false, 'output' => 'html']))->outputsHtml())->toBeFalse();
+    });
+
+    it('passes the output from a form field', function () {
+        $output = fn (array $field): string => (new Form(['fields' => []]))->fieldParams(['type' => 'textarea'] + $field)['output'];
+
+        expect($output([]))->toBe('delta')
+            ->and($output(['output' => 'html']))->toBe('html');
+    });
+});

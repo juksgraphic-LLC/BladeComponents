@@ -2,6 +2,14 @@
 
 All notable changes to `BladeComponents` will be documented in this file.
 
+## v1.4.0 - 2026-12-29
+
+### Added
+
+- Textarea (Quill): `output` option. `'html'` submits clean HTML (real `<ul>` / `<ol>` lists, no editor markup)
+  instead of the Delta. The default stays `'delta'`: without the option, nothing changes.
+- Form: textarea fields pass `output` through `fieldParams()`.
+
 ## v1.3.0 - 2026-12-04
 
 ### Added

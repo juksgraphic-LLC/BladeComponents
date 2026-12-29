@@ -10,6 +10,7 @@
         'required'      => $required ?? false,
         'useQuill'      => $useQuill ?? null,
         'isSimple'      => $isSimple ?? false,
+        'output'        => $output ?? 'delta',
         'placeholder'   => $placeholder ?? 'Enter your text here...',
         'rows'          => $rows ?? 4,
         'class'         => $class ?? '',
@@ -39,6 +40,7 @@
     <!-- Alpine.js wrapper for plain textarea or Quill editor -->
     <div class="w-full flex flex-col gap-1" x-data="{
         useQuill: {{ $textarea->usesQuill() ? 'true' : 'false' }},
+        htmlOutput: {{ $textarea->outputsHtml() ? 'true' : 'false' }},
         toolbarOptions: {{ $textarea->encodeJson($textarea->toolbar()) }},
         upload: {{ $textarea->encodeJson($textarea->uploadConfig()) }},
         uploading: 0,
@@ -94,7 +96,44 @@
 
         saveToModel() {
             const isEditorFilled = this.quillEditor.getLength() > 1;
+            if (this.htmlOutput) {
+                this.fieldValue = isEditorFilled ? this.editorHtml() : '';
+                return;
+            }
             this.fieldValue = isEditorFilled ? { ops: this.quillEditor.getContents().ops } : '';
+        },
+
+        // Value of the hidden input: HTML as is, Delta as JSON
+        serializedValue() {
+            if (!this.fieldValue) return '';
+            return this.htmlOutput ? this.fieldValue : JSON.stringify(this.fieldValue);
+        },
+
+        // Clean HTML: Quill 2 keeps every list in an <ol>, with the type on each <li>
+        editorHtml() {
+            const root = this.quillEditor.root.cloneNode(true);
+            root.querySelectorAll('.ql-ui').forEach((node) => node.remove());
+
+            root.querySelectorAll('ol').forEach((source) => {
+                const items = Array.from(source.children);
+                if (!items.some((item) => item.dataset.list)) return;
+
+                let list = null;
+                items.forEach((item) => {
+                    const type = item.dataset.list;
+                    const tag = type === 'ordered' ? 'OL' : 'UL';
+                    if (list?.tagName !== tag) {
+                        list = document.createElement(tag);
+                        source.before(list);
+                    }
+                    // Check lists keep their attribute: HTML has no tag for them
+                    if (type === 'ordered' || type === 'bullet') item.removeAttribute('data-list');
+                    list.append(item);
+                });
+                source.remove();
+            });
+
+            return root.innerHTML;
         },
 
         // Image upload: toolbar button, drop, paste, pasted HTML
@@ -269,8 +308,8 @@
                 <p hidden :hidden="!uploadError" x-text="uploadError" class="{{ $styles->uploadError() }}" role="alert"></p>
             @endif
 
-            <!-- Hidden input serializing Quill Delta JSON for classic form submission -->
-            <input type="hidden" name="{{ $textarea->name() }}" :value="fieldValue ? JSON.stringify(fieldValue) : ''">
+            <!-- Hidden input for classic form submission: Quill Delta JSON, or HTML with output 'html' -->
+            <input type="hidden" name="{{ $textarea->name() }}" :value="serializedValue()">
 
             <!-- Standard plain textarea mode -->
         @else

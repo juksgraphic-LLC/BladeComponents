@@ -43,6 +43,21 @@ $components = BladeComponents::all();
 ])
 ```
 
+## Rich text editor: Delta or HTML
+
+By default the Quill editor submits its Delta (JSON). To store HTML that a page can print directly, set `output`:
+
+```blade
+@include('jkc::forms.textarea', ['name' => 'content', 'useQuill' => true, 'output' => 'html'])
+```
+
+It also works in a form field array (`['type' => 'textarea', 'useQuill' => true, 'output' => 'html']`).
+
+- **`'delta'` (default):** same behavior as before v1.4.0. Any unknown value falls back to it.
+- **`'html'`:** real `<ul>` and `<ol>` lists, without the editor's own markup. An empty editor submits an empty string.
+- Both read an existing value in either format, so a saved Delta can be edited and saved again as HTML.
+- The browser can send any HTML: sanitize it on the server if the authors are not trusted.
+
 ## Rich text editor: image uploads
 
 By default the Quill editor (`jkc::forms.textarea` with `useQuill`) stores images as base64 inside the content.

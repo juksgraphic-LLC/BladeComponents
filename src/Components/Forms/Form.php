@@ -217,6 +217,7 @@ class Form extends Component
             'required' => $field['required'] ?? false,
             'useQuill' => $field['useQuill'] ?? false,
             'isSimple' => $field['isSimple'] ?? false,
+            'output' => $field['output'] ?? 'delta',
             'accept' => $field['accept'] ?? '',
             'recommended' => $field['recommended'] ?? '',
             'placeholder' => $field['placeholder'] ?? '',

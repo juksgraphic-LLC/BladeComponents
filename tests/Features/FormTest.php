@@ -126,3 +126,10 @@ it('passes upload options through a form field', function () {
     expect($html)->toContain('/upload-here')
                  ->toContain('Uploading image...');
 });
+
+it('renders the html output only when asked for', function () {
+    $field = ['type' => 'textarea', 'name' => 'body', 'useQuill' => true];
+
+    expect(renderComponent('jkc.forms.form', ['fields' => [$field]]))->toContain('htmlOutput: false')
+        ->and(renderComponent('jkc.forms.form', ['fields' => [$field + ['output' => 'html']]]))->toContain('htmlOutput: true');
+});

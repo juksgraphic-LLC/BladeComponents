@@ -27,6 +27,13 @@ class Textarea extends FormField
     ];
 
     /**
+     * Values the Quill editor can submit: its Delta (JSON) or HTML.
+     *
+     * @var array<int, string>
+     */
+    public const OUTPUTS = ['delta', 'html'];
+
+    /**
      * Image types accepted by default.
      *
      * @var array<int, string>
@@ -52,6 +59,7 @@ class Textarea extends FormField
         'required' => false,
         'useQuill' => null,
         'isSimple' => false,
+        'output' => 'delta',
         'placeholder' => 'Enter your text here...',
         'rows' => 4,
         'class' => '',
@@ -83,6 +91,7 @@ class Textarea extends FormField
         $this->config['required'] = (bool) $this->config['required'];
         $this->config['useQuill'] = $useQuill;
         $this->config['isSimple'] = (bool) $this->config['isSimple'];
+        $this->config['output'] = $this->sanitizeOutput($this->config['output']);
         $this->config['placeholder'] = is_scalar($this->config['placeholder']) ? (string) $this->config['placeholder'] : 'Enter your text here...';
         $this->config['rows'] = $rows > 0 ? $rows : 4;
         $this->config['class'] = is_scalar($this->config['class']) ? trim((string) $this->config['class']) : '';
@@ -101,6 +110,16 @@ class Textarea extends FormField
     public function usesQuill(): bool
     {
         return $this->config['useQuill'];
+    }
+
+    /**
+     * Check whether the Quill editor submits HTML instead of its Delta.
+     *
+     * @return bool
+     */
+    public function outputsHtml(): bool
+    {
+        return $this->usesQuill() && $this->config['output'] === 'html';
     }
 
     /**
@@ -171,6 +190,20 @@ class Textarea extends FormField
     public function modelProperty(): string
     {
         return $this->model() . "['" . $this->name() . "']";
+    }
+
+    /**
+     * Keep a known output, anything else is the Delta.
+     *
+     * @param mixed $raw Raw output name.
+     *
+     * @return string
+     */
+    private function sanitizeOutput(mixed $raw): string
+    {
+        $output = is_string($raw) ? strtolower(trim($raw)) : '';
+
+        return in_array($output, self::OUTPUTS, true) ? $output : 'delta';
     }
 
     /**
