@@ -17,3 +17,6 @@
 /vite.config.js export-ignore
 /package.json   export-ignore
 /package-lock.json export-ignore
+/architecture.docx export-ignore
+
+*.docx binary

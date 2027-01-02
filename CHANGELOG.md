@@ -2,6 +2,16 @@
 
 All notable changes to `BladeComponents` will be documented in this file.
 
+## v1.4.1 - 2027-01-01
+
+### Added
+
+- Documentation: a `README.md` in every folder (props, events, classes, rules) and `architecture.docx`, the full guide.
+
+### Fixed
+
+- README: view names use dots (`jkc.forms.textarea`). The `jkc::` form shown before is not found by BladeOne.
+
 ## v1.4.0 - 2026-12-29
 
 ### Added

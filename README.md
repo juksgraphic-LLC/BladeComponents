@@ -15,26 +15,43 @@ You can install the package via Composer:
 composer require juksgraphic/bladecomponents
 ```
 
-## Usage
+## Setup
 
-You can easily register and render components in your Blade templates or standalone PHP views using BladeOne. Use the package helper class to retrieve paths and resources:
+**1. Give the views to your Blade engine.**
 
 ```php
 use Juksgraphic\BladeComponents\BladeComponents;
 
-// Retrieve views/components directory path
-$viewsPath = BladeComponents::path();
+// BladeOne
+$blade = new BladeOne([__DIR__.'/views', BladeComponents::path()], __DIR__.'/cache');
 
-// Retrieve theme CSS file path
-$themePath = BladeComponents::theme();
-
-// Get all available component names
-$components = BladeComponents::all();
+// Laravel, in a service provider
+View::addLocation(BladeComponents::path());
 ```
 
-### Rendering a Component Example (Laravel / BladeOne)
+**2. Add the theme to your Tailwind CSS 4 file.**
 
-```html
+```css
+@import "tailwindcss";
+@import "../../vendor/juksgraphic/bladecomponents/resources/theme.css";
+@source "../../vendor/juksgraphic/bladecomponents";
+
+[x-cloak] { display: none !important; }
+```
+
+**3. Load the JavaScript** your components need, before `Alpine.start()`:
+
+| For | Load |
+|---|---|
+| Almost everything | `alpinejs` |
+| Accordion, sidebar | `@alpinejs/collapse` |
+| Theme switch with `storageKey` | `@alpinejs/persist` |
+| Table, filter bar, pager | `resources/js/jkc-table.js`, `resources/js/jkc-filters.js` and `BladeComponents::useBundledScripts()`; or nothing, the views then print the scripts themselves |
+| Chart, carousel, editor | `window.ApexCharts`, `window.Swiper`, `window.Quill` |
+
+## Usage
+
+```blade
 @include('jkc.feedbacks.alert', [
     'type' => 'success',
     'style' => 'left-border',
@@ -43,12 +60,38 @@ $components = BladeComponents::all();
 ])
 ```
 
+Every component, its view name and its documentation: [`components/README.md`](components/README.md).
+
+Values documented as **raw HTML** (`message`, `content`, `icon`, `attrs`, slots...) are printed as is: escape what
+comes from users.
+
+## Project structure and docs
+
+```
+src/                 PHP classes: props, validation, CSS classes
+components/jkc/      public Blade views
+components/jkc-internal/   parts of the table and the filter bar
+resources/           theme.css and the JavaScript sources
+dist/                built JavaScript, for apps without a bundler
+docs/                documentation site
+tests/               Pest tests
+architecture.docx    full guide: how it works, class by class
+```
+
+| To | Read |
+|---|---|
+| Use a component | [`src/Components`](src/Components/README.md), one README per family |
+| Understand the code or add a component | [`src`](src/README.md), [`src/Components`](src/Components/README.md) |
+| Work on the views | [`components`](components/README.md), [`components/jkc-internal`](components/jkc-internal/README.md) |
+| Change the theme or the JavaScript | [`resources`](resources/README.md), [`resources/js`](resources/js/README.md) |
+| Run the tests or the site | [`tests`](tests/README.md), [`docs`](docs/README.md) |
+
 ## Rich text editor: Delta or HTML
 
 By default the Quill editor submits its Delta (JSON). To store HTML that a page can print directly, set `output`:
 
 ```blade
-@include('jkc::forms.textarea', ['name' => 'content', 'useQuill' => true, 'output' => 'html'])
+@include('jkc.forms.textarea', ['name' => 'content', 'useQuill' => true, 'output' => 'html'])
 ```
 
 It also works in a form field array (`['type' => 'textarea', 'useQuill' => true, 'output' => 'html']`).
@@ -60,12 +103,12 @@ It also works in a form field array (`['type' => 'textarea', 'useQuill' => true,
 
 ## Rich text editor: image uploads
 
-By default the Quill editor (`jkc::forms.textarea` with `useQuill`) stores images as base64 inside the content.
+By default the Quill editor (`jkc.forms.textarea` with `useQuill`) stores images as base64 inside the content.
 Give it an `uploadUrl` and every image goes to your server instead, and only its URL is kept in the Delta, at
 the same position in the text:
 
 ```blade
-@include('jkc::forms.textarea', [
+@include('jkc.forms.textarea', [
     'name'          => 'content',
     'useQuill'      => true,
     'uploadUrl'     => '/admin/uploads/editor-image',
